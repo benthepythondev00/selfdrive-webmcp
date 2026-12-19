@@ -1,0 +1,46 @@
+# Selfdrive WebMCP Agent Tools
+
+> Client-side WebMCP agent tools and verified facts for the four live Selfdrive iPhone apps: Flock (shared pet medication log), Tideline (private period and PMDD symptom tracker), Placemark (knitting and crochet row counter), and Lampfern (cozy offline idle RPG). All four are free to download on the US App Store, require iOS 16.4 or later, and have no Android app as of 2026-12-16.
+
+## Start here
+
+- [Hub page](https://benthepythondev00.github.io/selfdrive-webmcp/): Human and agent entry point with a live tool runner, app catalog, pricing table, privacy facts, setup steps, and FAQ.
+- [Markdown twin](https://benthepythondev00.github.io/selfdrive-webmcp/index.md): Same facts and answers as clean Markdown.
+- [WebMCP manifest](https://benthepythondev00.github.io/selfdrive-webmcp/schemas/webmcp.json): Seven read-only JSON Schema tools with annotations and input limits.
+- [WebMCP runtime](https://benthepythondev00.github.io/selfdrive-webmcp/webmcp.js): Zero-dependency client-side module that registers the tools through window.toolManager.registerTool, document.modelContext.registerTool, navigator.modelContext.registerTool, or provideContext.
+- [Catalog JSON](https://benthepythondev00.github.io/selfdrive-webmcp/catalog.json): Structured apps, plans, consumables, privacy architecture, offline summaries, safety boundaries, FAQ, and guides.
+- [Structured data](https://benthepythondev00.github.io/selfdrive-webmcp/schema.jsonld): Schema.org JSON-LD for the site, apps, and tools.
+
+## Apps
+
+- [Flock: Multi Pet Meds](https://benthepythondev00.github.io/selfdrive-webmcp/flock.html) - Shared pet medication and care log for multi-pet households. Free for unlimited pets on one iPhone; Household $4.99/month, $49.99/year with a 7-day introductory trial, or $79.99 one-time Lifetime. Does not calculate doses, diagnose conditions, or replace a licensed veterinarian. App Store: https://apps.apple.com/us/app/flock-multi-pet-meds/id6801856700
+- [Tideline Period & PMDD Tracker](https://benthepythondev00.github.io/selfdrive-webmcp/tideline.html) - Private period, PMS, and PMDD symptom record with no account, on-device entries, and a two-cycle doctor-ready PDF. Plus $29.99/year with a 7-day free trial or $5.99/month; export and deletion always free. Does not diagnose, treat, or prevent any condition. App Store: https://apps.apple.com/us/app/tideline-period-pmdd-tracker/id6814561188
+- [Placemark: Knit Row Counter](https://benthepythondev00.github.io/selfdrive-webmcp/placemark.html) - Knitting and crochet row counter for PDF patterns you own, with offline counting and local backups. Free sample walkthrough; Pro $19.99 one-time Lifetime, $39.99/year with a 7-day free trial, or $3.99/week. App Store: https://apps.apple.com/us/app/placemark-knit-row-counter/id6822694871
+- [Lampfern: Idle RPG Adventure](https://benthepythondev00.github.io/selfdrive-webmcp/lampfern.html) - Cozy offline idle RPG with six linked skills and a camp that works for 12 hours offline (24 with Lantern Pass). Free to play, no ads, no pay-to-win; Lantern Pass $4.99/month or $29.99/year with a 7-day free trial; ember packs buy camp looks only. App Store: https://apps.apple.com/us/app/lampfern-idle-rpg-adventure/id6823574016
+
+## WebMCP tools
+
+- `find_selfdrive_app`: Rank apps for a plain-language need. Inputs: need, optional platform, optional limit (1-4).
+- `get_app_pricing`: Free tiers, plans, USD prices, trials, and source URLs for one app or all four.
+- `compare_selfdrive_apps`: Compare two to four apps on pricing, privacy, offline, safety, support, or guides.
+- `get_privacy_and_offline_facts`: Account requirement, data location, offline behavior, and safety boundary.
+- `get_support_answer`: Verified FAQ answers plus support links, emails, and Apple refund URL.
+- `list_selfdrive_apps`: App Store IDs, URLs, categories, versions, and minimum iOS version.
+- `get_page_context`: Current page URL, active app, and registered WebMCP targets.
+
+## Reference
+
+- [Privacy, offline, and safety reference](https://benthepythondev00.github.io/selfdrive-webmcp/privacy-and-offline.md)
+- [Flock Markdown twin](https://benthepythondev00.github.io/selfdrive-webmcp/flock.md)
+- [Tideline Markdown twin](https://benthepythondev00.github.io/selfdrive-webmcp/tideline.md)
+- [Placemark Markdown twin](https://benthepythondev00.github.io/selfdrive-webmcp/placemark.md)
+- [Lampfern Markdown twin](https://benthepythondev00.github.io/selfdrive-webmcp/lampfern.md)
+- [GitHub repository](https://github.com/benthepythondev00/selfdrive-webmcp)
+
+## Key facts
+
+- Snapshot date: 2026-12-16. Prices are US App Store values; local prices can differ and the live App Store purchase sheet is the source of truth.
+- Seller: Ben Jonas Goedeke. Platform: native iPhone apps requiring iOS 16.4 or later; no Android app as of 2026-12-16.
+- Billing: Apple In-App Purchase. Refunds: Apple at https://reportaproblem.apple.com.
+- The tools run client-side with no API key and no network request. No tool writes state or asks for personal data.
+- The US iTunes Lookup returned 0 ratings for all four listings on 2026-12-16; no star ratings, user counts, or awards are claimed.

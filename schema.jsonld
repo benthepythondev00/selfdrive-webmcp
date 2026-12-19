@@ -1,0 +1,139 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://benthepythondev00.github.io/selfdrive-webmcp/#website",
+      "url": "https://benthepythondev00.github.io/selfdrive-webmcp/",
+      "name": "Selfdrive WebMCP",
+      "description": "Client-side WebMCP agent tools and verified facts for the four Selfdrive iPhone apps.",
+      "publisher": {
+        "@type": "Person",
+        "name": "Ben Jonas Goedeke"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://benthepythondev00.github.io/selfdrive-webmcp/",
+      "url": "https://benthepythondev00.github.io/selfdrive-webmcp/",
+      "name": "Selfdrive iPhone Apps: WebMCP Agent Tools and US Pricing",
+      "description": "Selfdrive builds four iPhone apps: Flock pet meds, Tideline period tracker, Placemark knit row counter, and Lampfern idle RPG. Read verified prices, privacy facts, and seven client-side WebMCP agent tools.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@id": "https://benthepythondev00.github.io/selfdrive-webmcp/#website"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://benthepythondev00.github.io/selfdrive-webmcp/#apps",
+      "name": "Selfdrive iPhone apps",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "MobileApplication",
+            "name": "Flock: Multi Pet Meds",
+            "url": "https://benthepythondev00.github.io/selfdrive-webmcp/flock.html",
+            "sameAs": [
+              "https://apps.apple.com/us/app/flock-multi-pet-meds/id6801856700",
+              "https://www.flockpetcare.com/"
+            ],
+            "operatingSystem": "iOS 16.4 or later",
+            "applicationCategory": "Lifestyle",
+            "softwareVersion": "1.0.8",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "url": "https://apps.apple.com/us/app/flock-multi-pet-meds/id6801856700"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "MobileApplication",
+            "name": "Tideline Period & PMDD Tracker",
+            "url": "https://benthepythondev00.github.io/selfdrive-webmcp/tideline.html",
+            "sameAs": [
+              "https://apps.apple.com/us/app/tideline-period-pmdd-tracker/id6814561188",
+              "https://gettideline.app/"
+            ],
+            "operatingSystem": "iOS 16.4 or later",
+            "applicationCategory": "Health & Fitness",
+            "softwareVersion": "1.0.19",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "url": "https://apps.apple.com/us/app/tideline-period-pmdd-tracker/id6814561188"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "MobileApplication",
+            "name": "Placemark: Knit Row Counter",
+            "url": "https://benthepythondev00.github.io/selfdrive-webmcp/placemark.html",
+            "sameAs": [
+              "https://apps.apple.com/us/app/placemark-knit-row-counter/id6822694871",
+              "https://placemark.selfdrive.45-81-7-108.nip.io/"
+            ],
+            "operatingSystem": "iOS 16.4 or later",
+            "applicationCategory": "Lifestyle",
+            "softwareVersion": "1.0.0",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "url": "https://apps.apple.com/us/app/placemark-knit-row-counter/id6822694871"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "MobileApplication",
+            "name": "Lampfern: Idle RPG Adventure",
+            "url": "https://benthepythondev00.github.io/selfdrive-webmcp/lampfern.html",
+            "sameAs": [
+              "https://apps.apple.com/us/app/lampfern-idle-rpg-adventure/id6823574016",
+              "https://lampfern.netlify.app/"
+            ],
+            "operatingSystem": "iOS 16.4 or later",
+            "applicationCategory": "Games",
+            "softwareVersion": "1.0.3",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "url": "https://apps.apple.com/us/app/lampfern-idle-rpg-adventure/id6823574016"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://benthepythondev00.github.io/selfdrive-webmcp/#webmcp",
+      "name": "Selfdrive WebMCP client-side agent tools",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "url": "https://benthepythondev00.github.io/selfdrive-webmcp/",
+      "softwareVersion": "1.0.0",
+      "description": "Seven read-only JSON Schema tools that run client-side over the verified Selfdrive app catalog: find an app, read pricing, compare apps, read privacy and offline facts, answer support questions, list apps, and read page context.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}

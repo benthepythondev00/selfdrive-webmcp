@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "1.0",
+  "spec": "W3C WebML CG WebMCP Draft (December 2026; ModelContext.registerTool and toolManager.registerTool)",
+  "snapshotDate": "2026-12-16",
+  "provider": {
+    "name": "Selfdrive",
+    "operator": "Ben Jonas Goedeke",
+    "url": "https://benthepythondev00.github.io/selfdrive-webmcp/",
+    "repo": "https://github.com/benthepythondev00/selfdrive-webmcp",
+    "description": "Four live Selfdrive iPhone apps (Flock, Tideline, Placemark, Lampfern) with client-side WebMCP tools for matching a need, reading pricing, comparing privacy and offline facts, and answering support questions.",
+    "llmsTxt": "https://benthepythondev00.github.io/selfdrive-webmcp/llms.txt",
+    "markdownTwin": "https://benthepythondev00.github.io/selfdrive-webmcp/index.md"
+  },
+  "runtime": {
+    "scriptUrl": "https://benthepythondev00.github.io/selfdrive-webmcp/webmcp.js",
+    "manifestUrl": "https://benthepythondev00.github.io/selfdrive-webmcp/schemas/webmcp.json",
+    "autoRegister": true,
+    "targets": [
+      "window.toolManager.registerTool",
+      "document.modelContext.registerTool",
+      "navigator.modelContext.registerTool",
+      "navigator.modelContext.provideContext"
+    ],
+    "globalHandle": "window.__selfdriveWebMCP",
+    "apiGlobal": "window.SelfdriveWebMCP",
+    "networkRequired": false,
+    "dataSource": "https://benthepythondev00.github.io/selfdrive-webmcp/catalog.json",
+    "disclosure": "All tools run client-side against the verified 2026-12-16 catalog. No tool writes state, asks for personal data, or makes a network request."
+  },
+  "apps": [
+    {
+      "id": "flock",
+      "name": "Flock: Multi Pet Meds",
+      "appStoreId": "6801856700",
+      "appStoreUrl": "https://apps.apple.com/us/app/flock-multi-pet-meds/id6801856700",
+      "websiteUrl": "https://www.flockpetcare.com/",
+      "pageUrl": "https://benthepythondev00.github.io/selfdrive-webmcp/flock.html",
+      "minimumOs": "16.4",
+      "version": "1.0.8"
+    },
+    {
+      "id": "tideline",
+      "name": "Tideline Period & PMDD Tracker",
+      "appStoreId": "6814561188",
+      "appStoreUrl": "https://apps.apple.com/us/app/tideline-period-pmdd-tracker/id6814561188",
+      "websiteUrl": "https://gettideline.app/",
+      "pageUrl": "https://benthepythondev00.github.io/selfdrive-webmcp/tideline.html",
+      "minimumOs": "16.4",
+      "version": "1.0.19"
+    },
+    {
+      "id": "placemark",
+      "name": "Placemark: Knit Row Counter",
+      "appStoreId": "6822694871",
+      "appStoreUrl": "https://apps.apple.com/us/app/placemark-knit-row-counter/id6822694871",
+      "websiteUrl": "https://placemark.selfdrive.45-81-7-108.nip.io/",
+      "pageUrl": "https://benthepythondev00.github.io/selfdrive-webmcp/placemark.html",
+      "minimumOs": "16.4",
+      "version": "1.0.0"
+    },
+    {
+      "id": "lampfern",
+      "name": "Lampfern: Idle RPG Adventure",
+      "appStoreId": "6823574016",
+      "appStoreUrl": "https://apps.apple.com/us/app/lampfern-idle-rpg-adventure/id6823574016",
+      "websiteUrl": "https://lampfern.netlify.app/",
+      "pageUrl": "https://benthepythondev00.github.io/selfdrive-webmcp/lampfern.html",
+      "minimumOs": "16.4",
+      "version": "1.0.3"
+    }
+  ],
+  "tools": [
+    {
+      "name": "find_selfdrive_app",
+      "title": "Find the right Selfdrive iPhone app",
+      "description": "Recommend the best Selfdrive iPhone app for a plain-language need, using the verified four-app catalog. Returns ranked matches with App Store URL, website, free tier, paid plans, and why each app matched. Read-only and client-side. Does not calculate medication doses, diagnose conditions, or give medical advice.",
+      "category": "recommendation",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "need": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300,
+            "description": "Plain-language description of what the person wants to do, for example 'track pills for two dogs and a cat with my partner'."
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "iPhone",
+              "Android"
+            ],
+            "description": "Optional device platform. All four Selfdrive apps are iPhone-only (iOS 16.4 or later); Android requests receive an explicit platform note."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "Maximum number of ranked matches to return (default 2)."
+          }
+        },
+        "required": [
+          "need"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_app_pricing",
+      "title": "Get Selfdrive app pricing",
+      "description": "Return US App Store pricing for one Selfdrive app or all four: free-tier limits, plan names and USD prices, billing interval, trial days, consumables, source URL, and the verified snapshot date. Read-only and client-side.",
+      "category": "pricing",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "enum": [
+              "flock",
+              "tideline",
+              "placemark",
+              "lampfern"
+            ],
+            "description": "Optional app id. Omit to return pricing for all four apps."
+          },
+          "include_consumables": {
+            "type": "boolean",
+            "description": "When true, include optional consumable in-app purchases (currently Lampfern ember packs). Default false."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "compare_selfdrive_apps",
+      "title": "Compare Selfdrive apps",
+      "description": "Compare two to four Selfdrive iPhone apps on pricing, privacy architecture, account requirement, offline behavior, safety boundary, support contacts, and official guides. Read-only and client-side.",
+      "category": "comparison",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "flock",
+                "tideline",
+                "placemark",
+                "lampfern"
+              ]
+            },
+            "minItems": 2,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "description": "Two to four distinct app ids to compare."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "pricing",
+                "privacy",
+                "offline",
+                "safety",
+                "support",
+                "guides",
+                "all"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 7,
+            "uniqueItems": true,
+            "description": "Optional comparison fields. Defaults to pricing, privacy, offline, and safety."
+          }
+        },
+        "required": [
+          "apps"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_privacy_and_offline_facts",
+      "title": "Get Selfdrive privacy and offline facts",
+      "description": "Return verified account requirement, privacy architecture, offline behavior, and safety boundary for one Selfdrive app or all four. Read-only and client-side.",
+      "category": "privacy",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "enum": [
+              "flock",
+              "tideline",
+              "placemark",
+              "lampfern"
+            ],
+            "description": "Optional app id. Omit to return facts for all four apps."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_support_answer",
+      "title": "Answer Selfdrive support questions",
+      "description": "Answer common support and billing questions for the Selfdrive apps from the verified FAQ: refunds, cancellation, trials, support email, and reply expectations. Returns matching FAQ entries plus support links. Read-only and client-side.",
+      "category": "support",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "enum": [
+              "flock",
+              "tideline",
+              "placemark",
+              "lampfern"
+            ],
+            "description": "Optional app id to focus the support contacts."
+          },
+          "question": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300,
+            "description": "Optional support question, for example 'how do I cancel or get a refund'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "list_selfdrive_apps",
+      "title": "List all Selfdrive iPhone apps",
+      "description": "List the four live Selfdrive iPhone apps with App Store IDs, App Store URLs, official websites, category, version, minimum iOS version, free download status, and snapshot date. Optional category keyword filter. Read-only and client-side.",
+      "category": "catalog",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 60,
+            "description": "Optional category keyword such as 'Health', 'Lifestyle', 'Games', or 'Utilities'."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_page_context",
+      "title": "Get current Selfdrive page context",
+      "description": "Return the current Selfdrive page URL, title, active app (if the page is about one app), snapshot date, and the WebMCP tools registered on this page. Read-only and client-side.",
+      "category": "context",
+      "authRequired": false,
+      "costUsd": 0,
+      "annotations": {
+        "readOnlyHint": true,
+        "untrustedContentHint": false,
+        "consequentialHint": false,
+        "debugging": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  ]
+}
